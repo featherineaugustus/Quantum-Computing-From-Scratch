@@ -16,4 +16,6 @@ The development machine's available CPython 3.12.4 parsed every notebook JSON fi
 
 All nine notebooks passed `python scripts/validate_notebooks.py` on Windows with CPython 3.12.13 and the pins in `requirements.txt`. The validator passes the isolated kernel manager directly to nbclient. Windows emitted warnings about the ZeroMQ event loop and a read-only IPython history database during the run.
 
+A `uv.lock` was generated from the existing dependency pins. `uv sync --locked` created the standard `.venv` with CPython 3.12.10, and `uv run python scripts/validate_notebooks.py` passed all nine notebooks. Windows emitted a ZeroMQ event-loop warning during validation.
+
 A readability pass added a beginner-friendly opening to every lesson and a first-pass study route in the README. All notebook files parsed and all code cells compiled again after these edits.

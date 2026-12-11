@@ -1,0 +1,21 @@
+[project]
+name = "quantum-computing-from-scratch"
+version = "0.1.0"
+description = "A CPU-only introductory quantum computing course"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "ipykernel==6.29.5",
+    "jupyterlab==4.4.3",
+    "matplotlib==3.10.3",
+    "nbclient==0.10.2",
+    "nbformat==5.10.4",
+    "numpy==2.2.6",
+    "pylatexenc==2.10",
+    "qiskit==2.6.3",
+    "qiskit-aer==0.18.4",
+    "scikit-learn==1.6.1",
+    "scipy==1.15.3",
+]
+
+[tool.uv]
+package = false

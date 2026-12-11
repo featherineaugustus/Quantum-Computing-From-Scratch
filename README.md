@@ -15,25 +15,16 @@ A *qubit* gives a 0 or 1 when measured. A *gate* changes the qubit's state. A *c
 
 ## Install and launch
 
-Use 64-bit CPython 3.11 or 3.12 and run from the repository root. No IBM account or hardware is needed.
+Use [uv](https://docs.astral.sh/uv/) and 64-bit CPython 3.11 or 3.12 from the repository root. `uv sync` creates `.venv` and installs the pinned notebook dependencies from `pyproject.toml` and `uv.lock`; no separate pip install is needed. No IBM account or hardware is needed.
 
-**Windows PowerShell**
+Install uv, then run:
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m jupyterlab
+uv sync
+uv run jupyter lab
 ```
 
-**macOS or Linux**
-
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m jupyterlab
-```
-
-Open a notebook, select the Python 3 kernel from the project environment, and use **Restart Kernel and Run All Cells**. Change one experiment parameter at a time, predict the effect first, and attempt the exercises before reading the solutions. Seeds fix the random streams within the installed environment. Numerical assertions use tolerances where appropriate. Top-level dependencies are pinned. Transitive packages and platform-specific libraries may differ.
+Open a notebook, select the `.venv` Python environment as its kernel, and use **Restart Kernel and Run All Cells**. Change one experiment parameter at a time, predict the effect first, and attempt the exercises before reading the solutions. Seeds fix the random streams within the installed environment. Numerical assertions use tolerances where appropriate. `requirements.txt` is retained for pip-based workflows.
 
 ## Learning sequence
 
@@ -53,11 +44,11 @@ Open a notebook, select the Python 3 kernel from the project environment, and us
 
 - [Topic notes](docs/topics.md), [glossary](docs/glossary.md) and [mathematical cheat sheet](docs/math-cheat-sheet.md) are companion references.
 - [PLAN.md](PLAN.md) records the original curriculum. [PROGRESS.md](PROGRESS.md) records development and validation status.
-- [AGENTS.md](AGENTS.md) gives maintenance guidance. [requirements.txt](requirements.txt) defines the environment.
+- [AGENTS.md](AGENTS.md) gives maintenance guidance. [pyproject.toml](pyproject.toml) and [uv.lock](uv.lock) define the reproducible environment; [requirements.txt](requirements.txt) remains available for pip-based workflows.
 
 ## Validate all notebooks
 
-From the repository root, run `python scripts/validate_notebooks.py` using the project environment's interpreter. The runner validates the notebook schema and executes each lesson in a fresh kernel using that same interpreter. It reports individual outcomes and exits unsuccessfully if any lesson fails. The checked-in notebooks are kept free of generated outputs.
+From the repository root, run `uv run python scripts/validate_notebooks.py`. The runner validates the notebook schema and executes each lesson in a fresh kernel using the project environment. It reports individual outcomes and exits unsuccessfully if any lesson fails. The checked-in notebooks are kept free of generated outputs.
 
 ## Further reading
 
