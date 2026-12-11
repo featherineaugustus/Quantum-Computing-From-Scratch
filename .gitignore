@@ -1,0 +1,6 @@
+.venv/
+.uv-cache/
+.uv-python/
+.validation-deps/
+.ipynb_checkpoints/
+__pycache__/
